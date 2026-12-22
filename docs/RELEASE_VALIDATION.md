@@ -7,3 +7,6 @@
 - Đếm lại kết quả theo artifact đã lưu. Kết quả truy xuất, số gói và kết quả LTE/NR khớp với báo cáo hiện hành.
 - Điều chỉnh phát hành gồm đường dẫn đầu vào, dựng lại cache theo manifest, và loader M2 gọi lại đúng kiến trúc và quy trình load weights hiện hành. Mã frontend dùng nguyên bản. Những chức năng cần tệp video dự phòng, trace hoặc mask ngoài clone chỉ chạy khi người dùng chuẩn bị tài sản tương ứng.
 
+
+- Đã chạy kiểm liên kết gói và dữ liệu lưu trữ theo SHA-256 với tài sản cục bộ cho 22 lượt native lưu trữ, gồm 11 cặp, 2.000 H.264/mask units và 163.014 sự kiện gói. Kiểm toán này đọc và đối chiếu dữ liệu đã lưu. Phát lại theo thời gian và chạy Simu5G nằm ngoài phép kiểm này.
+

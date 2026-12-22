@@ -3,11 +3,12 @@ import csv
 import hashlib
 import json
 import datetime
+import os
 import sys
 
 sys.dont_write_bytecode = True
 R = Path(__file__).resolve().parents[1]
-OLD = R.parent
+OLD = Path(os.environ.get("FLOODEVIDENCE_ARCHIVE_ROOT", R.parent)).expanduser().resolve()
 NATIVE = R / 'input/mvp05'
 CHECKPOINT = '0a01bfd427fd10fdbabc59c9abb35cf987b420cccccf73e045ea25e4f119b05a'
 WIDTH, HEIGHT = 1280, 720
@@ -36,3 +37,4 @@ def csvwrite(path, rows):
         writer = csv.DictWriter(stream, fieldnames=names)
         writer.writeheader()
         writer.writerows(rows)
+
