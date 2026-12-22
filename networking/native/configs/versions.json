@@ -1,0 +1,11 @@
+{
+  "sdk_versions": {
+    "omnetpp": "6.5.0",
+    "inet": "4.7.0",
+    "simu5g": "1.9.0",
+    "opp_env": "0.37.0.261210"
+  },
+  "native_input_lock_sha256": "5cefaecba813c1e444807e15843626d325d26e51be0bb80b0ea76dbab3b45428",
+  "recovery_lock_sha256": "fd097f667bb7aae07d2223b5c0831d05a87a124191536c3a6550f95f8e9a9379",
+  "native_plugin_sha256": "ce7f85282b6c29d4e1834836a6e82536609aad73574eb48d4923c874f12d2459"
+}

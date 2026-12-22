@@ -1,0 +1,121 @@
+{
+  "issued_utc": "2026-12-17T09:18:41.046019+00:00",
+  "fps": 25,
+  "seconds": 6.0,
+  "profiles": {
+    "ORIGINAL": {
+      "crf": 18,
+      "pix": "yuv444p",
+      "gop": 25,
+      "preset": "veryfast"
+    },
+    "LIGHT": {
+      "crf": 23,
+      "pix": "yuv420p",
+      "gop": 25,
+      "preset": "veryfast"
+    },
+    "LOW": {
+      "crf": 28,
+      "pix": "yuv420p",
+      "gop": 25,
+      "preset": "veryfast"
+    },
+    "FAST": {
+      "crf": 23,
+      "pix": "yuv420p",
+      "gop": 25,
+      "preset": "ultrafast"
+    },
+    "SHORT_GOP": {
+      "crf": 23,
+      "pix": "yuv420p",
+      "gop": 12,
+      "preset": "veryfast"
+    }
+  },
+  "sources": {
+    "old720": {
+      "chunk": "video_00009_chunk_002",
+      "first_frame": 0,
+      "sha256": "869e5da7da1915876b2cc82aae362567fbb9553897b09b93377174218700c877",
+      "path": "task_aligned_vision_recovery/data/ugent_video/video_00009_chunk_002.mp4"
+    },
+    "old1080": {
+      "chunk": "video_00030_chunk_001",
+      "first_frame": 0,
+      "sha256": "4cffb0f724e3b3a7d66e23dac2277ad65f4f39de11d0662d3b7f128f2dd449b2",
+      "path": "task_aligned_vision_recovery/data/ugent_video/video_00030_chunk_001.mp4"
+    },
+    "new720": {
+      "chunk": "video_00007_chunk_001",
+      "first_frame": 65,
+      "sha256": "aedfe97834bfec61d3083b649fc99a9b68d7e2f4b9537c45390086d842b991f6",
+      "path": "task_aligned_vision_recovery/data/ugent_video/video_00007_chunk_001.mp4",
+      "expected_manual_5hz": 3,
+      "expected_manual_total": 3
+    },
+    "new1080": {
+      "chunk": "video_00001_chunk_001",
+      "first_frame": 90,
+      "sha256": "6442cb05f71dbfffb903e73ce9a588ec4946b53e1fc1a27cec4341f89034e7bc",
+      "path": "task_aligned_vision_recovery/data/ugent_video/video_00001_chunk_001.mp4",
+      "expected_manual_5hz": 6,
+      "expected_manual_total": 6
+    }
+  },
+  "cadence_hz": [
+    2,
+    5,
+    10
+  ],
+  "phase_frames": 2,
+  "warm_frames": 3,
+  "primary_deadline_ms": 200,
+  "deadline_ms": [
+    100,
+    200,
+    500,
+    1000
+  ],
+  "gate": {
+    "profile": "ORIGINAL",
+    "sender": "T2",
+    "receiver": "R4",
+    "sources": [
+      "new720",
+      "new1080"
+    ],
+    "hz": 5,
+    "repeats": 2,
+    "min_on_time_each_source_each_repeat": 0.95,
+    "min_decoded_fraction": 1.0,
+    "min_quality_qualified_rate_on_labelled_requests": 0.6,
+    "max_capture_gate_p95_ms": 40,
+    "requires_native_bound": "positive residual based on p95 evidence age per source and repeat, no changes after local result"
+  },
+  "label_iou": 0.7,
+  "label_recall": 0.8,
+  "max_capture_lateness_ms": 80,
+  "ref_register_gray_corr": 0.995,
+  "loss_contract": "T1/T2/T4 skip raw frame before encoder if queue full or stale, count slot. Keep coding order. At most one submission every 38 ms. T0 reproduces historical catch-up.",
+  "recovery": "local TCP reliable, retain coded order. No invented packet gaps. If incomplete network AU, mark dependent pictures invalid until closed IDR.",
+  "limits": {
+    "native_attempt_cap": 4,
+    "network_seeds": [
+      101,
+      202
+    ],
+    "network_duration_s": 12
+  },
+  "prior_sha256": {
+    "code/encode.py": "91bc5a0d659a75063631d38544bce6b8561173186c6e9bde3b9231d11eefaa3d",
+    "code/runtime.py": "3c16ce55612bd116f4eba8393ad362a9819dbf38a79d94802ac725e9c417add0",
+    "code/vision.py": "cb906a7b70fe3947c18603623d8b94d63cea8e1bf4e1beb8358c011937f5d01b",
+    "results/ENCODE_TIMELINE.csv": "f2d0ccb9b823470f765ac157705afd6edf0e9aec651e3a3c92b193e7f27792cd",
+    "GROUND_TRUTH_FRAME_ALIGNMENT.csv": "9a3fa91353abfb0bdf840c409ed79e03e7be9bc3643e9fa7b48656513d4934b1",
+    "results/H264_POST_ENCODE_ALIGNMENT.csv": "eba589f2b334d8c82cea501edbd51455d4ad25f719ca8cc8c058d82379d0b508",
+    "protocol/PLAN.json": "ff22d1b167b20e2052746a1cd7da1f4f753a1966e79631ac5fa51d3998b69f78",
+    "NETWORK_WORKLOAD_LOCK.json": "187b1d64b9148e2da303c0b4644050bfcc019176833139dcb6054be4e4641800"
+  }
+}

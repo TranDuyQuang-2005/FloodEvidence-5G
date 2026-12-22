@@ -1,0 +1,610 @@
+{
+  "issued_utc": "2026-12-18T12:46:08.841146+00:00",
+  "previous": "RAT_EFFECT_NOT_IDENTIFIED",
+  "historical_gate_sha": "779f99c47751218b235646858823a509b074f83ebe5fdc83df7644d7872f7e26",
+  "source_geometry": "Both encoded observation streams 1280x720; AI runs on the original source RGB in both arms per prior ALT_720P experiment, including the 1080p clip underlying the second 720p observation.",
+  "video_fps": 25,
+  "ai_hz": 5,
+  "checkpoint": "M2",
+  "seed_order": "deterministic alternate order, same clips and windows; repeat playback is not independent events",
+  "app_contract": [
+    "Video only, AI/persistence disabled",
+    "Video and exact-slot AI overlay, history and status omitted",
+    "A1 plus age/freshness status",
+    "A2 plus verified history, retrieval and stale alarm"
+  ],
+  "capture": "Scheduled 25 fps, count all slots. S5_SCOPED is prior S5 plus bounded 3-frame source read-ahead and encoder queue 6 from A4 research demo. Exact historical S5 60 s is a separate control.",
+  "browser": {
+    "buffer_ms": 650,
+    "drain_ms": 660,
+    "method": "Canvas drawn + next animation-frame, relative to per-case calibrated browser epoch",
+    "age_poll_ms": 105,
+    "historic_benchmark_ms": 240,
+    "headless_warm": true,
+    "headed_demo": true
+  },
+  "freshness": {
+    "deadlines_ms": [
+      200,
+      500,
+      1000
+    ],
+    "from_schedule": true,
+    "time_denominator": "Full horizon, including initial UNKNOWN. Historical historical-ready window t0 to t0+H. User observable s0 = browser t0 + buffer; full H; monotonic latest acknowledged slot; unknown before visibility; age on capture clock. Report actual render age and evidence displayed as separate from latest-status age. No age rebase to playback time.",
+    "gate": "Report, not a scoped local pass criterion."
+  },
+  "gate": {
+    "video_decode": 0.99,
+    "canvas_paint_in_window": 0.99,
+    "ready200": 0.95,
+    "durable1000": 0.95,
+    "zero_mismatch": true,
+    "no_ack_lost": true,
+    "queue_caps": {
+      "raw": 6,
+      "decoder": 32,
+      "infer_per_source": 2,
+      "join": 24,
+      "pending_persist": 48,
+      "browser_au": 160
+    },
+    "queue_steady": "No cap/drop due to queue, p95 queue final 10s increase <=2 vs first steady 10s; observer no overruns; both sources.",
+    "required": "Every 60 s scoped target warm run in both sources and 120 s steady queue/integrity check; cold and recovery numbers scored separately"
+  },
+  "technical_error": "Retain all attempts. Restart with new suffix only on pre-capture crash or missing observability due harness failure. Runtime deadline miss and drop are scored, no best-of.",
+  "resource": "Sequential runs, no GPU overlap. Keep raw AUs, per-slot timeline, telemetry, commits and renderer samples.",
+  "native": {
+    "condition": "Only if every scoped local gate passes. If runtime dependency, payload packet mapping or trace diversity fails, record blocker and stop native claims.",
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "rat": [
+      "LTE",
+      "NR"
+    ],
+    "same_offer": true,
+    "min_pairs": 3,
+    "protocol": "SCOPED_NETWORK_LOCK.json"
+  },
+  "schedule": [
+    {
+      "name": "TECH_CHECK",
+      "arm": "S5_SCOPED",
+      "scope": "TECH",
+      "group": "TECH",
+      "n": 100,
+      "hz": 5,
+      "mode": "NORMAL",
+      "obs": 720,
+      "app": 3,
+      "block": -1,
+      "keys": [
+        "new720",
+        "new1080"
+      ],
+      "flags": {
+        "memory": true,
+        "fair_pair": true,
+        "paced": true,
+        "process_disk": true,
+        "isolated_join": true
+      }
+    },
+    {
+      "name": "WARM0_A4",
+      "arm": "A4",
+      "scope": "WARM",
+      "group": "SOAK",
+      "n": 1500,
+      "hz": 5,
+      "mode": "NORMAL",
+      "obs": 720,
+      "app": 3,
+      "block": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ],
+      "flags": {}
+    },
+    {
+      "name": "WARM0_S5_SCOPED",
+      "arm": "S5_SCOPED",
+      "scope": "WARM",
+      "group": "SOAK",
+      "n": 1500,
+      "hz": 5,
+      "mode": "NORMAL",
+      "obs": 720,
+      "app": 3,
+      "block": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ],
+      "flags": {
+        "memory": true,
+        "fair_pair": true,
+        "paced": true,
+        "process_disk": true,
+        "isolated_join": true
+      }
+    },
+    {
+      "name": "WARM1_S5_SCOPED",
+      "arm": "S5_SCOPED",
+      "scope": "WARM",
+      "group": "SOAK",
+      "n": 1500,
+      "hz": 5,
+      "mode": "NORMAL",
+      "obs": 720,
+      "app": 3,
+      "block": 1,
+      "keys": [
+        "new720",
+        "new1080"
+      ],
+      "flags": {
+        "memory": true,
+        "fair_pair": true,
+        "paced": true,
+        "process_disk": true,
+        "isolated_join": true
+      }
+    },
+    {
+      "name": "WARM1_A4",
+      "arm": "A4",
+      "scope": "WARM",
+      "group": "SOAK",
+      "n": 1500,
+      "hz": 5,
+      "mode": "NORMAL",
+      "obs": 720,
+      "app": 3,
+      "block": 1,
+      "keys": [
+        "new720",
+        "new1080"
+      ],
+      "flags": {}
+    },
+    {
+      "name": "WARM2_S5_SCOPED",
+      "arm": "S5_SCOPED",
+      "scope": "WARM",
+      "group": "SOAK",
+      "n": 1500,
+      "hz": 5,
+      "mode": "NORMAL",
+      "obs": 720,
+      "app": 3,
+      "block": 2,
+      "keys": [
+        "new720",
+        "new1080"
+      ],
+      "flags": {
+        "memory": true,
+        "fair_pair": true,
+        "paced": true,
+        "process_disk": true,
+        "isolated_join": true
+      }
+    },
+    {
+      "name": "WARM2_A4",
+      "arm": "A4",
+      "scope": "WARM",
+      "group": "SOAK",
+      "n": 1500,
+      "hz": 5,
+      "mode": "NORMAL",
+      "obs": 720,
+      "app": 3,
+      "block": 2,
+      "keys": [
+        "new720",
+        "new1080"
+      ],
+      "flags": {}
+    },
+    {
+      "name": "WARM3_A4",
+      "arm": "A4",
+      "scope": "WARM",
+      "group": "SOAK",
+      "n": 1500,
+      "hz": 5,
+      "mode": "NORMAL",
+      "obs": 720,
+      "app": 3,
+      "block": 3,
+      "keys": [
+        "new720",
+        "new1080"
+      ],
+      "flags": {}
+    },
+    {
+      "name": "WARM3_S5_SCOPED",
+      "arm": "S5_SCOPED",
+      "scope": "WARM",
+      "group": "SOAK",
+      "n": 1500,
+      "hz": 5,
+      "mode": "NORMAL",
+      "obs": 720,
+      "app": 3,
+      "block": 3,
+      "keys": [
+        "new720",
+        "new1080"
+      ],
+      "flags": {
+        "memory": true,
+        "fair_pair": true,
+        "paced": true,
+        "process_disk": true,
+        "isolated_join": true
+      }
+    },
+    {
+      "name": "WARM4_S5_SCOPED",
+      "arm": "S5_SCOPED",
+      "scope": "WARM",
+      "group": "SOAK",
+      "n": 1500,
+      "hz": 5,
+      "mode": "NORMAL",
+      "obs": 720,
+      "app": 3,
+      "block": 4,
+      "keys": [
+        "new720",
+        "new1080"
+      ],
+      "flags": {
+        "memory": true,
+        "fair_pair": true,
+        "paced": true,
+        "process_disk": true,
+        "isolated_join": true
+      }
+    },
+    {
+      "name": "WARM4_A4",
+      "arm": "A4",
+      "scope": "WARM",
+      "group": "SOAK",
+      "n": 1500,
+      "hz": 5,
+      "mode": "NORMAL",
+      "obs": 720,
+      "app": 3,
+      "block": 4,
+      "keys": [
+        "new720",
+        "new1080"
+      ],
+      "flags": {}
+    },
+    {
+      "name": "S5_EXACT_CONTROL",
+      "arm": "S5",
+      "scope": "EXACT_CONTROL",
+      "group": "SOAK",
+      "n": 1500,
+      "hz": 5,
+      "mode": "NORMAL",
+      "obs": 720,
+      "app": 3,
+      "block": -1,
+      "keys": [
+        "new720",
+        "new1080"
+      ],
+      "flags": {
+        "memory": true,
+        "fair_pair": true,
+        "paced": false,
+        "process_disk": true,
+        "isolated_join": true
+      }
+    },
+    {
+      "name": "CONTINUOUS_S5",
+      "arm": "S5_SCOPED",
+      "scope": "CONTINUOUS",
+      "group": "SOAK",
+      "n": 3000,
+      "hz": 5,
+      "mode": "NORMAL",
+      "obs": 720,
+      "app": 3,
+      "block": -1,
+      "keys": [
+        "new720",
+        "new1080"
+      ],
+      "flags": {
+        "memory": true,
+        "fair_pair": true,
+        "paced": true,
+        "process_disk": true,
+        "isolated_join": true
+      }
+    },
+    {
+      "name": "COLD_S5",
+      "arm": "S5_SCOPED",
+      "scope": "COLD",
+      "group": "COLD",
+      "n": 450,
+      "hz": 5,
+      "mode": "COLD",
+      "obs": 720,
+      "app": 3,
+      "block": -1,
+      "keys": [
+        "new720",
+        "new1080"
+      ],
+      "flags": {
+        "memory": true,
+        "fair_pair": true,
+        "paced": true,
+        "process_disk": true,
+        "isolated_join": true
+      }
+    },
+    {
+      "name": "CPU_S5",
+      "arm": "S5_SCOPED",
+      "scope": "CPU",
+      "group": "CPU",
+      "n": 450,
+      "hz": 5,
+      "mode": "CPU",
+      "obs": 720,
+      "app": 3,
+      "block": -1,
+      "keys": [
+        "new720",
+        "new1080"
+      ],
+      "flags": {
+        "memory": true,
+        "fair_pair": true,
+        "paced": true,
+        "process_disk": true,
+        "isolated_join": true
+      }
+    },
+    {
+      "name": "GPU_S5",
+      "arm": "S5_SCOPED",
+      "scope": "GPU",
+      "group": "GPU",
+      "n": 450,
+      "hz": 5,
+      "mode": "GPU",
+      "obs": 720,
+      "app": 3,
+      "block": -1,
+      "keys": [
+        "new720",
+        "new1080"
+      ],
+      "flags": {
+        "memory": true,
+        "fair_pair": true,
+        "paced": true,
+        "process_disk": true,
+        "isolated_join": true
+      }
+    },
+    {
+      "name": "STRESS_720_1080",
+      "arm": "S5_SCOPED",
+      "scope": "STRESS",
+      "group": "STRESS",
+      "n": 450,
+      "hz": 5,
+      "mode": "NORMAL",
+      "obs": 0,
+      "app": 3,
+      "block": -1,
+      "keys": [
+        "new720",
+        "new1080"
+      ],
+      "flags": {
+        "memory": true,
+        "fair_pair": true,
+        "paced": true,
+        "process_disk": true,
+        "isolated_join": true
+      }
+    },
+    {
+      "name": "APP0_A0",
+      "arm": "S5_SCOPED",
+      "scope": "APP",
+      "group": "APP",
+      "n": 300,
+      "hz": 5,
+      "mode": "NORMAL",
+      "obs": 720,
+      "app": 0,
+      "block": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ],
+      "flags": {
+        "no_ai": true
+      }
+    },
+    {
+      "name": "APP0_A1",
+      "arm": "S5_SCOPED",
+      "scope": "APP",
+      "group": "APP",
+      "n": 300,
+      "hz": 5,
+      "mode": "COMBO",
+      "obs": 720,
+      "app": 1,
+      "block": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ],
+      "flags": {
+        "memory": true,
+        "fair_pair": true,
+        "paced": true,
+        "process_disk": true,
+        "isolated_join": true
+      }
+    },
+    {
+      "name": "APP0_A2",
+      "arm": "S5_SCOPED",
+      "scope": "APP",
+      "group": "APP",
+      "n": 300,
+      "hz": 5,
+      "mode": "COMBO",
+      "obs": 720,
+      "app": 2,
+      "block": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ],
+      "flags": {
+        "memory": true,
+        "fair_pair": true,
+        "paced": true,
+        "process_disk": true,
+        "isolated_join": true
+      }
+    },
+    {
+      "name": "APP0_A3",
+      "arm": "S5_SCOPED",
+      "scope": "APP",
+      "group": "APP",
+      "n": 300,
+      "hz": 5,
+      "mode": "COMBO",
+      "obs": 720,
+      "app": 3,
+      "block": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ],
+      "flags": {
+        "memory": true,
+        "fair_pair": true,
+        "paced": true,
+        "process_disk": true,
+        "isolated_join": true
+      }
+    },
+    {
+      "name": "APP1_A3",
+      "arm": "S5_SCOPED",
+      "scope": "APP",
+      "group": "APP",
+      "n": 300,
+      "hz": 5,
+      "mode": "COMBO",
+      "obs": 720,
+      "app": 3,
+      "block": 1,
+      "keys": [
+        "new720",
+        "new1080"
+      ],
+      "flags": {
+        "memory": true,
+        "fair_pair": true,
+        "paced": true,
+        "process_disk": true,
+        "isolated_join": true
+      }
+    },
+    {
+      "name": "APP1_A2",
+      "arm": "S5_SCOPED",
+      "scope": "APP",
+      "group": "APP",
+      "n": 300,
+      "hz": 5,
+      "mode": "COMBO",
+      "obs": 720,
+      "app": 2,
+      "block": 1,
+      "keys": [
+        "new720",
+        "new1080"
+      ],
+      "flags": {
+        "memory": true,
+        "fair_pair": true,
+        "paced": true,
+        "process_disk": true,
+        "isolated_join": true
+      }
+    },
+    {
+      "name": "APP1_A1",
+      "arm": "S5_SCOPED",
+      "scope": "APP",
+      "group": "APP",
+      "n": 300,
+      "hz": 5,
+      "mode": "COMBO",
+      "obs": 720,
+      "app": 1,
+      "block": 1,
+      "keys": [
+        "new720",
+        "new1080"
+      ],
+      "flags": {
+        "memory": true,
+        "fair_pair": true,
+        "paced": true,
+        "process_disk": true,
+        "isolated_join": true
+      }
+    },
+    {
+      "name": "APP1_A0",
+      "arm": "S5_SCOPED",
+      "scope": "APP",
+      "group": "APP",
+      "n": 300,
+      "hz": 5,
+      "mode": "NORMAL",
+      "obs": 720,
+      "app": 0,
+      "block": 1,
+      "keys": [
+        "new720",
+        "new1080"
+      ],
+      "flags": {
+        "no_ai": true
+      }
+    }
+  ]
+}

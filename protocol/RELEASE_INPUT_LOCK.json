@@ -1,0 +1,229 @@
+{
+  "files": [
+    {
+      "root": "release",
+      "path": "code/bench.py",
+      "sha256": "3d1350265be6e5ae77eb06d5d47ead9633ef572e94b821a2f2bdc1b72b433f0d"
+    },
+    {
+      "root": "release",
+      "path": "code/common.py",
+      "sha256": "17c122ec3336c0966c9806cd9a4e44ef8608516366bc485a63360e6979df9e99"
+    },
+    {
+      "root": "release",
+      "path": "code/display.py",
+      "sha256": "49bf19c13f07897b5a5a64dd80843a366854044b44e3666acce3782a97d49b9b"
+    },
+    {
+      "root": "release",
+      "path": "code/dual_bench.py",
+      "sha256": "0625c15430145e029db5fcb95d0ac5cbcd572dcd17244770b17908cb013546f2"
+    },
+    {
+      "root": "release",
+      "path": "code/evidence_lane.py",
+      "sha256": "972c693e23aea7cb6e1e86f724485051eb942855cfa035abec02eca52d468cce"
+    },
+    {
+      "root": "release",
+      "path": "code/flv.py",
+      "sha256": "1674e7724a7dcc600607f5e8580afe0572e5001e0eb73bccb5d453c7b67bc427"
+    },
+    {
+      "root": "release",
+      "path": "code/gpu_worker.py",
+      "sha256": "4809262be0f33fe843fb02f3824c162760fc94f6514a63f3b0124b39f0556977"
+    },
+    {
+      "root": "release",
+      "path": "code/persistence_worker.py",
+      "sha256": "7e6b196296a8afe0f4742c11588eec25f22f8398087dd15967e45a0567725411"
+    },
+    {
+      "root": "release",
+      "path": "code/process_pipe.py",
+      "sha256": "6b3192bd7c982abdad0969dab8baac616b0e799e93982d999bf5386a31a73f30"
+    },
+    {
+      "root": "release",
+      "path": "code/receiver.py",
+      "sha256": "7dc899a224b4172a0f31aee8eb8b9e361177e5194a0bb1cc92c09184c57c55a8"
+    },
+    {
+      "root": "release",
+      "path": "code/sender.py",
+      "sha256": "af65ba8cec0fea79d46c48dd3127b6b6385878ee572bb3feb8e67056d10920ae"
+    },
+    {
+      "root": "release",
+      "path": "code/telemetry.py",
+      "sha256": "8f3dcb0d059f13e072480bf21ec05cc5a93a589e1fdc0718ceea36385445199c"
+    },
+    {
+      "root": "release",
+      "path": "code/vision_bridge.py",
+      "sha256": "c4cac8724aadcc749b67b3df65636f524c761f552eab6cd681ecbd99272f976e"
+    },
+    {
+      "root": "release",
+      "path": "code/wic_server.py",
+      "sha256": "150475eace8aba4229d79bec4d5c15fb15cc01c1c8e430b1b264a7bca93e7df4"
+    },
+    {
+      "root": "release",
+      "path": "protocol/EXPERIMENT_LOCK.json",
+      "sha256": "7be01756c1840d90dfb48f5678bdb406d934eb991a183270a1c79c661bdcec0c"
+    },
+    {
+      "root": "release",
+      "path": "protocol/ISOLATION_ADDENDUM.json",
+      "sha256": "f16ff1dab88af7f6e6cc2562bfa8c7d395f028c03e89b55f9692b401f954db81"
+    },
+    {
+      "root": "release",
+      "path": "protocol/OPERATING_LOCK.json",
+      "sha256": "e032159d3f9bbc760b0ad0e6ba0bc49da469dd15e3494fe34140e68680a05b3c"
+    },
+    {
+      "root": "workspace",
+      "path": "task_aligned_vision_recovery/data/ugent_video/video_00007_chunk_001.mp4",
+      "sha256": "aedfe97834bfec61d3083b649fc99a9b68d7e2f4b9537c45390086d842b991f6"
+    },
+    {
+      "root": "workspace",
+      "path": "task_aligned_vision_recovery/data/ugent_video/video_00001_chunk_001.mp4",
+      "sha256": "6442cb05f71dbfffb903e73ce9a588ec4946b53e1fc1a27cec4341f89034e7bc"
+    },
+    {
+      "root": "workspace",
+      "path": "mvp_02/models/P1_V2/best.pt",
+      "sha256": "93776748bd420d3da43ae6ed3cfb683a12d578ce3c6feace0f717185c7444b0f"
+    },
+    {
+      "root": "release",
+      "path": "demo/components.js",
+      "sha256": "0fce9caa8c002ab9aa0235e5c9e4e36e0e2fc5839402f5c63c285f34792fcbce"
+    },
+    {
+      "root": "release",
+      "path": "demo/evidence.js",
+      "sha256": "9abf41a9bc57d6727107d99ad8fa78d982353c5333528b8b221036d78473148f"
+    },
+    {
+      "root": "release",
+      "path": "demo/index.html",
+      "sha256": "d5c75b301d76322a7bc6e6bdd3f2c5b86852f73bd8bb327c7d18656beb73906c"
+    },
+    {
+      "root": "release",
+      "path": "demo/player.js",
+      "sha256": "32f6894da7468f99085cef0640aa412053a3117cdd65f5699c8584aa439520a2"
+    },
+    {
+      "root": "release",
+      "path": "demo/recorded.html",
+      "sha256": "ad5e32738ef583d7ae0039f83b6de8968b4f2d1afbd648c510728c549102fcb8"
+    },
+    {
+      "root": "release",
+      "path": "demo/review.js",
+      "sha256": "06ec2e92c8d631ec011611014ed61bf0af458faaab47486f4508f82c899b182a"
+    },
+    {
+      "root": "release",
+      "path": "demo/ui.css",
+      "sha256": "b67f6d4d5d81be4e89772eb0cbe0a71477c7c6e53b9631c971d65936243f8459"
+    },
+    {
+      "root": "release",
+      "path": "demo/ui.js",
+      "sha256": "c08283cdc6731fd68c767f7698c4fb94d70a8b471890f892646cd78ac679c0de"
+    },
+    {
+      "root": "release",
+      "path": "demo/fonts/fonts.css",
+      "sha256": "c41af0ca41a6ccac2ac40882fc38078f1c6ce8dfed39b6ba7177343f377fe174"
+    },
+    {
+      "root": "release",
+      "path": "demo/fonts/inter-latin-ext.woff2",
+      "sha256": "8bfb02595f5ea5b0869793008207c2b3cd9f8bebb4760c53f761c23c5d80b110"
+    },
+    {
+      "root": "release",
+      "path": "demo/fonts/inter-latin.woff2",
+      "sha256": "7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90"
+    },
+    {
+      "root": "release",
+      "path": "demo/fonts/inter-vietnamese.woff2",
+      "sha256": "b3d4ae8f6a279afbc6693def1554dfdd725aa35e3fef0ded09e227c644a858be"
+    },
+    {
+      "root": "release",
+      "path": "demo/fonts/OFL.txt",
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+    },
+    {
+      "root": "release",
+      "path": "code/recovery_server.py",
+      "sha256": "2685779f7680eb2f10eeb4984c73845a8a260c4493655060f6ce1d96cd0f23e2"
+    },
+    {
+      "root": "release",
+      "path": "code/commercial_server.py",
+      "sha256": "9815bece9ae84be8a053fa71b343c3d49288284985fa7bc5d27fc39feede745d"
+    },
+    {
+      "root": "release",
+      "path": "code/final_server.py",
+      "sha256": "1aec9527538621a1cc6b05e33c5b9fc2d94a12c224cbf19891bcd03676f4122a"
+    },
+    {
+      "root": "release",
+      "path": "code/recovery_server.py",
+      "sha256": "2685779f7680eb2f10eeb4984c73845a8a260c4493655060f6ce1d96cd0f23e2"
+    },
+    {
+      "root": "release",
+      "path": "code/commercial_server.py",
+      "sha256": "9815bece9ae84be8a053fa71b343c3d49288284985fa7bc5d27fc39feede745d"
+    },
+    {
+      "root": "release",
+      "path": "code/final_server.py",
+      "sha256": "1aec9527538621a1cc6b05e33c5b9fc2d94a12c224cbf19891bcd03676f4122a"
+    },
+    {
+      "root": "release",
+      "path": "code/water_model.py",
+      "sha256": "9ecae782f346d7e3220f4a09704ba82c3f75952ed1f5321aeb54b8b2ae467d8b"
+    },
+    {
+      "root": "release",
+      "path": "code/loadgen.py",
+      "sha256": "368584003fa78c64a350e07a5954f519b94d89f41f51986d2266d31af7283aef"
+    },
+    {
+      "root": "release",
+      "path": "code/release_preflight.py",
+      "sha256": "9944d419a4fb8377aa5fb4fca46d60484aec5a590ff8d20264fff75e06acfd83"
+    },
+    {
+      "root": "release",
+      "path": "protocol/LOCAL_LOCK.json",
+      "sha256": "61c986845cdf2fd8eff2596d884851fe7358788c9ac23d417394ab07cc06dead"
+    },
+    {
+      "root": "release",
+      "path": "protocol/THUMBNAIL_REFERENCE.json",
+      "sha256": "5542692e0a4ed0823024f34478bb4cfc73cd71dada88a65fc6cc036a354f46c7"
+    }
+  ],
+  "clips": [
+    "task_aligned_vision_recovery/data/ugent_video/video_00007_chunk_001.mp4",
+    "task_aligned_vision_recovery/data/ugent_video/video_00001_chunk_001.mp4"
+  ],
+  "checkpoint": "mvp_02/models/P1_V2/best.pt"
+}

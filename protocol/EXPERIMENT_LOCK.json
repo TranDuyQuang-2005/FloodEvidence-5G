@@ -1,0 +1,689 @@
+{
+  "issued_utc": "2026-12-18T12:09:03.550914+00:00",
+  "sources": {
+    "new720": {
+      "chunk": "video_00007_chunk_001",
+      "first_frame": 65,
+      "sha256": "aedfe97834bfec61d3083b649fc99a9b68d7e2f4b9537c45390086d842b991f6",
+      "path": "task_aligned_vision_recovery/data/ugent_video/video_00007_chunk_001.mp4",
+      "expected_manual_5hz": 3,
+      "expected_manual_total": 3
+    },
+    "new1080": {
+      "chunk": "video_00001_chunk_001",
+      "first_frame": 90,
+      "sha256": "6442cb05f71dbfffb903e73ce9a588ec4946b53e1fc1a27cec4341f89034e7bc",
+      "path": "task_aligned_vision_recovery/data/ugent_video/video_00001_chunk_001.mp4",
+      "expected_manual_5hz": 6,
+      "expected_manual_total": 6
+    }
+  },
+  "historical_protocol_sha256": "6c658fc85e95588a8a49e82f08be41e9a1f61f3f58e46a4eb82e804c7aa6788f",
+  "architecture": {
+    "where": "sender_join",
+    "observation": 0,
+    "ai": 960
+  },
+  "stages": {
+    "S0": {},
+    "S1": {
+      "memory": true
+    },
+    "S2": {
+      "memory": true,
+      "fair_pair": true
+    },
+    "S3": {
+      "memory": true,
+      "fair_pair": true,
+      "serialize": true
+    },
+    "S4": {
+      "memory": true,
+      "fair_pair": true,
+      "serialize": true,
+      "process_disk": true
+    },
+    "V1": {
+      "paced": true
+    }
+  },
+  "schedule": [
+    {
+      "name": "DEV0_S0",
+      "arm": "S0",
+      "block": 0,
+      "n": 150,
+      "hz": 5,
+      "group": "DEV",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "DEV0_S2",
+      "arm": "S2",
+      "block": 0,
+      "n": 150,
+      "hz": 5,
+      "group": "DEV",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "DEV0_S4",
+      "arm": "S4",
+      "block": 0,
+      "n": 150,
+      "hz": 5,
+      "group": "DEV",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "DEV0_S1",
+      "arm": "S1",
+      "block": 0,
+      "n": 150,
+      "hz": 5,
+      "group": "DEV",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "DEV0_V1",
+      "arm": "V1",
+      "block": 0,
+      "n": 150,
+      "hz": 5,
+      "group": "DEV",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "DEV0_S3",
+      "arm": "S3",
+      "block": 0,
+      "n": 150,
+      "hz": 5,
+      "group": "DEV",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "DEV1_S3",
+      "arm": "S3",
+      "block": 1,
+      "n": 150,
+      "hz": 5,
+      "group": "DEV",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "DEV1_V1",
+      "arm": "V1",
+      "block": 1,
+      "n": 150,
+      "hz": 5,
+      "group": "DEV",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "DEV1_S1",
+      "arm": "S1",
+      "block": 1,
+      "n": 150,
+      "hz": 5,
+      "group": "DEV",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "DEV1_S4",
+      "arm": "S4",
+      "block": 1,
+      "n": 150,
+      "hz": 5,
+      "group": "DEV",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "DEV1_S2",
+      "arm": "S2",
+      "block": 1,
+      "n": 150,
+      "hz": 5,
+      "group": "DEV",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "DEV1_S0",
+      "arm": "S0",
+      "block": 1,
+      "n": 150,
+      "hz": 5,
+      "group": "DEV",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "DEV2_S1",
+      "arm": "S1",
+      "block": 2,
+      "n": 150,
+      "hz": 5,
+      "group": "DEV",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "DEV2_V1",
+      "arm": "V1",
+      "block": 2,
+      "n": 150,
+      "hz": 5,
+      "group": "DEV",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "DEV2_S0",
+      "arm": "S0",
+      "block": 2,
+      "n": 150,
+      "hz": 5,
+      "group": "DEV",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "DEV2_S3",
+      "arm": "S3",
+      "block": 2,
+      "n": 150,
+      "hz": 5,
+      "group": "DEV",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "DEV2_S2",
+      "arm": "S2",
+      "block": 2,
+      "n": 150,
+      "hz": 5,
+      "group": "DEV",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "DEV2_S4",
+      "arm": "S4",
+      "block": 2,
+      "n": 150,
+      "hz": 5,
+      "group": "DEV",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "PAIR0_S0",
+      "arm": "S0",
+      "block": 0,
+      "n": 150,
+      "hz": 5,
+      "group": "PRIMARY",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "PAIR0_S5",
+      "arm": "S5",
+      "block": 0,
+      "n": 150,
+      "hz": 5,
+      "group": "PRIMARY",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "PAIR1_S5",
+      "arm": "S5",
+      "block": 1,
+      "n": 150,
+      "hz": 5,
+      "group": "PRIMARY",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "PAIR1_S0",
+      "arm": "S0",
+      "block": 1,
+      "n": 150,
+      "hz": 5,
+      "group": "PRIMARY",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "PAIR2_S5",
+      "arm": "S5",
+      "block": 2,
+      "n": 150,
+      "hz": 5,
+      "group": "PRIMARY",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "PAIR2_S0",
+      "arm": "S0",
+      "block": 2,
+      "n": 150,
+      "hz": 5,
+      "group": "PRIMARY",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "PAIR3_S0",
+      "arm": "S0",
+      "block": 3,
+      "n": 150,
+      "hz": 5,
+      "group": "PRIMARY",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "PAIR3_S5",
+      "arm": "S5",
+      "block": 3,
+      "n": 150,
+      "hz": 5,
+      "group": "PRIMARY",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "PAIR4_S5",
+      "arm": "S5",
+      "block": 4,
+      "n": 150,
+      "hz": 5,
+      "group": "PRIMARY",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "PAIR4_S0",
+      "arm": "S0",
+      "block": 4,
+      "n": 150,
+      "hz": 5,
+      "group": "PRIMARY",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "COLD_S0",
+      "arm": "S0",
+      "block": -1,
+      "n": 150,
+      "hz": 5,
+      "group": "COLD",
+      "mode": "COLD",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "COLD_S5",
+      "arm": "S5",
+      "block": -1,
+      "n": 150,
+      "hz": 5,
+      "group": "COLD",
+      "mode": "COLD",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "SOAK_S0",
+      "arm": "S0",
+      "block": -1,
+      "n": 1500,
+      "hz": 5,
+      "group": "SOAK",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "SOAK_S5",
+      "arm": "S5",
+      "block": -1,
+      "n": 1500,
+      "hz": 5,
+      "group": "SOAK",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "CPU_S0",
+      "arm": "S0",
+      "block": -1,
+      "n": 300,
+      "hz": 5,
+      "group": "CPU",
+      "mode": "CPU",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "CPU_S5",
+      "arm": "S5",
+      "block": -1,
+      "n": 300,
+      "hz": 5,
+      "group": "CPU",
+      "mode": "CPU",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "GPU_S0",
+      "arm": "S0",
+      "block": -1,
+      "n": 300,
+      "hz": 5,
+      "group": "GPU",
+      "mode": "GPU",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "GPU_S5",
+      "arm": "S5",
+      "block": -1,
+      "n": 300,
+      "hz": 5,
+      "group": "GPU",
+      "mode": "GPU",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "AI_RESTART_S5",
+      "arm": "S5",
+      "block": -1,
+      "n": 300,
+      "hz": 5,
+      "group": "AI_RESTART",
+      "mode": "FAULT",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "PERSIST_RESTART_S5",
+      "arm": "S5",
+      "block": -1,
+      "n": 300,
+      "hz": 5,
+      "group": "PERSIST_RESTART",
+      "mode": "PERSIST",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "RX_INTERRUPT_S5",
+      "arm": "S5",
+      "block": -1,
+      "n": 300,
+      "hz": 5,
+      "group": "RX_INTERRUPT",
+      "mode": "RX",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "ALT_720P_S5",
+      "arm": "S5",
+      "block": -1,
+      "n": 300,
+      "hz": 5,
+      "group": "ALT_720P",
+      "mode": "NORMAL",
+      "obs": 720,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "ALT_2HZ_S5",
+      "arm": "S5",
+      "block": -1,
+      "n": 300,
+      "hz": 2,
+      "group": "ALT_2HZ",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "ALT_720P_2HZ_S5",
+      "arm": "S5",
+      "block": -1,
+      "n": 300,
+      "hz": 2,
+      "group": "ALT_720P_2HZ",
+      "mode": "NORMAL",
+      "obs": 720,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    }
+  ],
+  "seed_order": "a priori counterbalanced deterministic order",
+  "capture_fps": 25,
+  "main_hz": 5,
+  "deadline_ms": [
+    100,
+    200,
+    500,
+    1000
+  ],
+  "gate": {
+    "ready_each": 0.95,
+    "decoder_each": 0.99,
+    "display_each": 0.99,
+    "quality_timely_each": 0.6,
+    "fresh_each": 0.65,
+    "durable_each": 0.95,
+    "label_iou": 0.7,
+    "label_recall": 0.8,
+    "sha_mismatches": 0,
+    "pass_every_primary_and_matching_soak": true
+  },
+  "selection": {
+    "first": "Compare rolling sequential prefixes S0..S4 on development only. Prefer lexicographic total worst 1080p timely, sum 1080p ready, sum 1080p durable, then lower median p95. S4 process persistence evaluated separately as durability safeguard.",
+    "video": "Activate V1 paced raw continuity if median decoded coverage does not decline versus DEV S0 and 1080p missing decoded slots decrease, or when equal coverage, P95 decoded readiness improves. No codec changes.",
+    "durable": "Use independent persistence process for S5 as an architectural requirement. Force primary S5 selection before verification blocks. Preserve an explicit adverse comparison if process adds overhead.",
+    "no_best_by_confirmatory": "never substitute a lower rate or observation-resolution alternative for a confirmatory condition"
+  },
+  "display": {
+    "contract": "Chromium WebCodecs from receiver-verified H.264 AUs, all in dependency order; canvas draws rAF plus subsequent animation-frame observation. Report in-window and drain separately. No scanout or external screen sensor.",
+    "lag_ms": 240,
+    "drain_ms": 660,
+    "frame_queue": 160,
+    "headed_primary": false,
+    "headed_demo": true
+  },
+  "observation": {
+    "six_second_window": true,
+    "eligible": "All scheduled slots, evidence phase 2 of 5 at 5 Hz, drops and misses counted.",
+    "long_replay": "60 s; 1080p clip loops from frame 90 with #loopN identity and unchanged schedule.",
+    "faults": "AI process terminated at t+4s with a warm same-GPU standby; persistence process killed at transaction phase (after rename, before read-back ACK), resumes pending; receiver feed interruption t+4 to 4.60s on 1080p with TCP backlog preserved; browser DEMO t+4 AI and persistence after t+7.",
+    "technical_failure": "Retain all attempts. Process/harness failure is separate; preserve raw and rerun only with unique _RETRY name and stated root cause. Captured drops or blown deadlines are valid outcomes.",
+    "ready_durable": "Match exact source/chunk/frame/PTS and canonical receiver RGB SHA; immutable bundle key; fsync file, rename, reopen, SHA-256 and then ACK; keep pending on supervisor until ACK; no OS power loss claim."
+  },
+  "restrictions": {
+    "native_new_only_on_pass": true,
+    "training": false,
+    "downloads": 0
+  }
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F8F9F6">
+<title>FloodEvidence 5G · Phòng quan sát</title>
+<link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/ui.css">
+<script src="/components.js" defer></script><script src="/player.js" defer></script><script src="/ui.js" defer></script><script src="/evidence.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Đến nội dung</a>
+<aside id="sidebar" class="sidebar" aria-label="Điều hướng ứng dụng">
+ <a class="brand" href="#overview" aria-label="FloodEvidence 5G, tổng quan"><span class="brand-icon" data-icon="waves"></span><span>FloodEvidence <b>5G</b></span></a>
+ <nav id="nav" aria-label="Các trang">
+ <a href="#overview"><span data-icon="home"></span><span>Tổng quan</span></a>
+ <a href="#field"><span data-icon="video"></span><span>Giám sát hiện trường</span></a>
+ <a href="#history"><span data-icon="layers"></span><span>Lịch sử bằng chứng</span></a>
+ <a href="#system"><span data-icon="settings"></span><span>Thông tin hệ thống</span></a>
+ </nav>
+ <button class="link sidebar-help" id="help"><span data-icon="help"></span><span>Hướng dẫn sử dụng</span></button>
+</aside>
+<div class="workspace">
+ <header class="topbar">
+   <div class="crumb"><button id="menu" class="icon-button" aria-label="Thu gọn hoặc mở điều hướng" aria-controls="sidebar" aria-expanded="true"><span data-icon="menu"></span></button>
+    <a href="#overview" aria-label="Về tổng quan"><span data-icon="home"></span></a><span data-icon="chevron"></span><span id="crumb">Tổng quan</span></div>
+   <div class="mode"><span data-icon="play"></span><span>Phiên phát lại cục bộ</span></div>
+ </header>
+ <main id="main">
+  <div class="page-head"><div><h1 id="title">Tổng quan phiên giám sát</h1><p id="subtitle">Theo dõi hai nguồn UAV đã ghi và kiểm tra bằng chứng trong phiên.</p></div>
+   <div id="actions" class="actions"><button id="pause" disabled hidden><span data-icon="pause"></span><span id="pause-text">Tạm dừng màn hình</span></button><button id="start" class="primary"><span data-icon="play"></span><span id="start-text">Bắt đầu quan sát</span></button></div>
+  </div>
+  <section id="overview" aria-label="Tổng quan">
+   <div class="summary">
+    <div><span class="tile-icon" data-icon="video"></span><div>Nguồn đang phát<strong id="sum-video">0 / 2</strong></div></div>
+    <div><span class="tile-icon" data-icon="cpu"></span><div>Phân tích AI<strong id="sum-ai">Chưa có kết quả</strong></div></div>
+    <div><span class="tile-icon" data-icon="folder"></span><div>Bằng chứng đã lưu<strong id="sum-store">0</strong></div></div>
+    <div><span class="tile-icon attention" data-icon="alert"></span><div>Cần kiểm tra<strong id="sum-review">0</strong></div></div>
+   </div>
+   <div class="overview-split">
+    <section class="panel frames-panel"><div class="section-head"><h2>Hình ảnh hiện trường</h2><a class="backlink" href="#field">Mở giám sát <span data-icon="chevron"></span></a></div><div id="overview-videos"></div></section>
+    <section class="panel status-panel"><div class="section-head"><h2>Trạng thái phiên</h2></div><div class="status-rows">
+      <div><span data-icon="video"></span><b>Nhận hình ảnh</b><span id="status-video" class="pill">Chưa bắt đầu</span></div>
+      <div><span data-icon="cpu"></span><b>Phân tích AI</b><span id="status-ai" class="pill">Chưa có kết quả</span></div>
+      <div><span data-icon="folder"></span><b>Lưu bằng chứng</b><span id="status-store" class="pill">Chưa bắt đầu</span></div>
+    </div><p class="quiet-note" id="update-time">Chưa có kết quả của phiên.</p></section>
+   </div>
+   <section class="panel recent-panel"><div class="section-head"><h2>Bằng chứng gần đây</h2><a class="backlink" href="#history">Xem lịch sử <span data-icon="chevron"></span></a></div>
+   <div class="recent" id="recent"></div></section>
+  </section>
+  <section id="field" hidden aria-label="Giám sát hiện trường">
+    <div id="field-layout" class="with-inspector">
+      <div class="main-column">
+      <div class="status-strip panel"><span><span data-icon="video"></span><b id="field-video">0 nguồn đang phát</b></span>
+       <span><span data-icon="cpu"></span><b id="field-ai">Chưa có kết quả</b></span>
+       <span><span data-icon="folder"></span><b id="field-store">0 đã lưu</b></span>
+       <span id="field-freshness"><span data-icon="clock"></span><b id="field-age">Chưa có kết quả</b></span> <button id="field-review" class="compact" aria-controls="inspector" hidden><span data-icon="layers"></span> Mở panel rà soát</button></div>
+      <div id="field-videos"></div>
+      <section class="panel timeline"><div class="section-head"><h2>Bằng chứng trong phiên</h2><a class="backlink" href="#history">Xem lịch sử <span data-icon="chevron"></span></a></div>
+       <div class="timeline-tools"><label>Nguồn <select id="timeline-source"><option value="">Tất cả nguồn</option><option value="new720">Nguồn 01</option><option value="new1080">Nguồn 02</option></select></label><button id="timeline-older" disabled aria-label="Hiện các bằng chứng cũ hơn"><span data-icon="left"></span><span>Cũ hơn</span></button><button id="timeline-newer" disabled aria-label="Hiện các bằng chứng mới hơn"><span data-icon="chevron"></span><span>Mới hơn</span></button></div>
+       <div id="timeline-items" class="timeline-items"></div><p id="timeline-page" class="quiet-note"></p>
+      </section></div>
+      <div id="field-inspector" class="inspector-host"></div>
+    </div>
+  </section>
+  <section id="history" hidden aria-label="Lịch sử bằng chứng">
+   <div class="with-inspector">
+    <div class="main-column">
+     <section class="panel filters" aria-label="Bộ lọc">
+     <details open id="filter-details"><summary>Bộ lọc bằng chứng</summary>
+      <div class="filter-row">
+       <label>Phiên quan sát <select id="run-filter"></select></label>
+       <label>Nguồn <select id="source-filter"><option value="">Tất cả nguồn</option><option value="new720">Nguồn 01</option><option value="new1080">Nguồn 02</option></select></label>
+       <label>Từ giây <input id="from" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"></label>
+       <label>Đến giây <input id="to" type="number" inputmode="decimal" min="0" step="0.1" placeholder="Hết phiên"></label>
+       <label class="check"><input id="marked-only" type="checkbox"> Cần kiểm tra</label>
+       <button class="compact" id="reset-filter">Đặt lại</button>
+      </div>
+     </details></section>
+     <div class="section-head list-head"><p id="history-count" role="status">Chưa có bằng chứng</p><div class="segmented" aria-label="Kiểu hiển thị">
+       <button id="grid-view" aria-pressed="true" aria-label="Dạng lưới"><span data-icon="grid"></span></button><button id="list-view" aria-pressed="false" aria-label="Dạng danh sách"><span data-icon="list"></span></button></div></div>
+     <div id="entries" class="entries"></div>
+     <div class="pagination"><button id="prev-page" disabled><span data-icon="left"></span> Trang trước</button><span id="page-info"></span><button id="next-page" disabled>Trang sau <span data-icon="chevron"></span></button></div>
+     <p id="export-status" role="status" class="quiet-note"></p>
+    </div><div id="history-inspector" class="inspector-host"></div>
+   </div>
+  </section>
+  <section id="system" hidden aria-label="Thông tin hệ thống">
+   <div class="system-cards"><div class="panel"><span class="tile-icon" data-icon="video"></span><div><b>Nguồn hình ảnh</b><span id="system-video">Chưa bắt đầu</span></div></div><div class="panel"><span class="tile-icon" data-icon="cpu"></span><div><b>Phân tích AI</b><span id="system-ai">Chưa có kết quả</span></div></div><div class="panel"><span class="tile-icon" data-icon="folder"></span><div><b>Bộ lưu bằng chứng</b><span id="system-store">Chưa bắt đầu</span></div></div></div>
+   <div class="system-grid">
+   <section class="panel"><div class="section-head"><h2>Hiệu năng xử lý</h2></div>
+   <table id="metrics"><thead><tr><th scope="col">Thông số của phiên</th><th scope="col">Nguồn 01</th><th scope="col">Nguồn 02</th></tr></thead><tbody></tbody></table><p class="quiet-note">P95 và tỷ lệ ≤200 ms dùng đầy đủ nhật ký khi phiên kết thúc.</p></section>
+   <section class="panel"><div class="section-head"><h2>Phiên và kết nối</h2></div>
+   <dl class="key-values"><dt>Chế độ</dt><dd>Clip đã ghi, suy luận cục bộ</dd><dt>Kết nối</dt><dd>TCP loopback</dd><dt>Backend</dt><dd id="backend">Đang kết nối</dd><dt>Phiên</dt><dd id="session-id">—</dd><dt>Thiết bị AI</dt><dd id="device">—</dd></dl>
+   <hr><h3>Tài nguyên toàn hệ thống</h3><p id="resources" class="quiet-note">Chưa có mẫu CPU, GPU và bộ nhớ.</p></section>
+   <section class="panel"><div class="section-head"><h2>Kiểm chứng dữ liệu</h2><button id="copy-proof" disabled class="compact"><span data-icon="copy"></span> Sao chép</button></div>
+   <dl class="key-values" id="proof"></dl><p id="proof-status" class="quiet-note" role="status">Mở một bằng chứng đã lưu để xem định danh và mã hash.</p></section>
+   <section class="panel"><div class="section-head"><h2>Chế độ thử nghiệm</h2></div><p>Bài thử có kiểm soát dừng tiến trình AI và bộ lưu trong phiên cục bộ.</p>
+   <label class="check drill"><input id="drill" type="checkbox"> Bật bài thử cho phiên tiếp theo</label><p class="quiet-note">Mặc định tắt. Mở <a href="/recorded" target="_blank" rel="noopener">bản ghi dự phòng</a> để xem lại mà không chạy AI.</p></section>
+   </div>
+  </section>
+  <footer><span data-icon="info"></span><span>AI đánh dấu nước nhìn thấy. Đối chiếu ảnh gốc trước khi sử dụng bằng chứng.</span></footer>
+ </main>
+</div>
+<div id="inspector-parking" hidden><aside id="inspector" class="panel inspector" aria-labelledby="inspector-title">
+ <div class="section-head"><h2 id="inspector-title">Rà soát bằng chứng</h2><button id="close-inspector" class="icon-button" aria-label="Đóng panel bằng chứng"><span data-icon="close"></span></button></div>
+ <div id="inspector-empty" class="empty-cell"><span data-icon="image"></span><b>Chưa chọn bằng chứng</b><span>Chọn ảnh đã lưu để đối chiếu và ghi chú.</span></div>
+ <div id="inspect-content" hidden>
+  <div id="inspect-preview" class="inspect-preview">
+   <img id="inspect-original" alt="Ảnh gốc của bằng chứng" hidden><img id="inspect-mask" alt="Ảnh phân tích của AI" hidden><canvas id="inspect-overlay" aria-label="Ảnh kèm lớp phủ" hidden></canvas>
+  </div>
+  <div class="segmented image-tabs" aria-label="Chế độ xem ảnh"><button data-picture="original" aria-pressed="false">Ảnh gốc</button><button data-picture="overlay" aria-pressed="true">Lớp phủ</button><button data-picture="mask" aria-pressed="false">Phân tích</button></div>
+  <button class="compact compare" id="compare" disabled><span data-icon="expand"></span> Đối chiếu ba ảnh</button>
+  <dl class="key-values compact-values"><dt>Nguồn</dt><dd id="detail-source">—</dd><dt>Thời điểm</dt><dd id="detail-time">—</dd><dt>Lưu trữ</dt><dd id="detail-status" role="status">—</dd></dl>
+  <label class="check"><input type="checkbox" id="mark"> Cần kiểm tra</label>
+  <label class="note-label" for="note">Ghi chú</label><textarea id="note" rows="4" maxlength="1000" placeholder="Nội dung cần đối chiếu"></textarea>
+ </div>
+ <div class="inspector-actions"><button id="save-note" class="primary" disabled><span data-icon="save"></span> Lưu ghi chú</button><button id="export-current" disabled><span data-icon="download"></span> Xuất bằng chứng</button></div>
+ <p id="note-status" role="status" class="quiet-note"></p><p class="quiet-note">Ghi chú phục vụ rà soát. Xác nhận chuyên gia thuộc quy trình riêng.</p>
+</aside></div>
+<dialog id="compare-dialog"><div class="section-head"><h2>Đối chiếu bằng chứng</h2><form method="dialog"><button aria-label="Đóng đối chiếu">Đóng</button></form></div><div id="compare-images" class="compare-grid"></div></dialog>
+<dialog id="help-dialog"><div class="section-head"><h2>Hướng dẫn sử dụng</h2><form method="dialog"><button>Đóng</button></form></div>
+ <ol><li>Bắt đầu quan sát và chờ hai nguồn nhận hình.</li><li>Bật lớp vùng nước và chỉnh độ đậm theo nhu cầu.</li><li>Chọn bằng chứng theo mốc trong timeline hoặc Lịch sử.</li><li>Đối chiếu ảnh gốc, ảnh phân tích và lớp phủ.</li><li>Đánh dấu cần kiểm tra, lưu ghi chú hoặc xuất ZIP.</li></ol>
+ <p>AI hỗ trợ nhận diện nước nhìn thấy. Người có thẩm quyền xem xét bằng chứng và quyết định tác nghiệp.</p>
+ <a href="/recorded" target="_blank" rel="noopener">Mở bản ghi dự phòng</a>
+</dialog>
+</body></html>

@@ -1,0 +1,59 @@
+{
+  "issued_utc": "2026-12-18T12:16:06.535723+00:00",
+  "base_sha256": "7be01756c1840d90dfb48f5678bdb406d934eb991a183270a1c79c661bdcec0c",
+  "schedule": [
+    {
+      "name": "JOIN0",
+      "arm": "J1",
+      "block": 0,
+      "n": 150,
+      "hz": 5,
+      "group": "JOIN_CONTROL",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "JOIN1",
+      "arm": "J1",
+      "block": 1,
+      "n": 150,
+      "hz": 5,
+      "group": "JOIN_CONTROL",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    },
+    {
+      "name": "JOIN2",
+      "arm": "J1",
+      "block": 2,
+      "n": 150,
+      "hz": 5,
+      "group": "JOIN_CONTROL",
+      "mode": "NORMAL",
+      "obs": 0,
+      "keys": [
+        "new720",
+        "new1080"
+      ]
+    }
+  ],
+  "baseline": "DEV S0. Run later in execution order, session drift remains a confound.",
+  "change": "Bounded handoff from decoded video to a single independent join worker. Carry canonical RGB hash and evidence key into S5 disk bundle. Existing web observation already receives verified H.264 AUs before decoder.",
+  "treatment": {
+    "isolated_join": true
+  },
+  "S5_required": [
+    "isolated_join",
+    "process_disk"
+  ],
+  "display_lag_ms": 240,
+  "limits": "Keep the same gate, deadline, model, video profile, clips, cadence, and primary block order."
+}

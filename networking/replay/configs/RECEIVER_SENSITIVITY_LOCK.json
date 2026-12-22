@@ -1,0 +1,6 @@
+{
+  "relationship": "Addendum recorded after mapping passed and primary B0 replay began, before any R4/R8 executions. The original primary case matrix and deadlines stay fixed.",
+  "scope": "MVP05.1 R4 latest-frame and R8 freshness-aware queues, one replay each, all eight existing main B0/B1 cases, no new packet events and no new native simulation.",
+  "ordering": "LTE then NR for seed 101, NR then LTE for seed 202",
+  "interpretation": "Supplemental exploratory receiver-policy sensitivity at one execution per fixed trace. Required to retain the previous strong low-latency and freshness baselines. No policy tuning."
+}

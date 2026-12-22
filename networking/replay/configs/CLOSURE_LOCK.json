@@ -1,0 +1,17 @@
+{
+  "selection": "All 22 completed MVP05 native trace cases. Main B0/B1 both seeds and RATs replayed under R2 all-demand bounded FIFO and R5_5 fixed cadence. These live receiver inference cases get two repetitions in opposite RAT order. Native B3/B4/B5 and smoke are checked once. No new native simulation.",
+  "first_replay_order": ["LTE", "NR"],
+  "second_replay_order": ["NR", "LTE"],
+  "clock": "Native RX timer on a fresh local monotonic origin, 1x speed. Using original simulated application release as demand time. Keep scheduler lateness as measured.",
+  "video_deadline_s": 0.5,
+  "pair_deadline_s": 1.0,
+  "sensitivity_s": [0.25, 0.5, 1.0, 2.0],
+  "fresh_s": 0.5,
+  "cadence_window_s": 0.2,
+  "native_horizon_s": 12,
+  "missing_packet_rule": "Unknown, duplicated, dropped, reordered AU completion or incomplete coverage must be explained. Transport lane fails closed if any archived case is not complete. No artificial arrivals. Preserve actual RX order, return complete source AUs in coded order.",
+  "oracle": "Main B0/B1 R2 repetition 1, seeds 101 and 202, both RATs, frames 0..2 of both sources from first GOP. Also six jobs starting at IDR frame 25. Fixed encoded graph and actual receiver decode release, measured nonpreemptive GPU and serializer services. Score timely pairs at original 1s deadline; compare work-conserving FIFO and exact order enumeration using same service trace conditional on the window.",
+  "capture_clock": "Clip/replay relative, native source release. Per-AU live encode timing unavailable for these archived bytes.",
+  "gap_criterion": "Original 10% relative task error reduction or 15% resource saving at equal quality/deadline. No workload escalation, no JEAS implementation.",
+  "repeat_scope": "Repeated executions of fixed inputs characterize jitter, not more independent scenes or wireless deployments."
+}
